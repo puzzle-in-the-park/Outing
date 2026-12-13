@@ -1,0 +1,22 @@
+name: 🧹 작업 / 기술 부채
+description: 기능은 아니지만 필요한 작업 (설정, 리팩터링, 버전 업그레이드 등)
+title: "[chore] "
+labels: [chore]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 무엇을 하나요?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 왜 지금 필요한가요?
+      description: 미루면 어떤 문제가 생기나요?
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 조건
+      value: |
+        - [ ]

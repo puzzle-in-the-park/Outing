@@ -1,0 +1,38 @@
+name: 🐛 버그
+description: 의도와 다르게 동작하는 문제
+title: "[bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: 재현 방법
+      description: 누가 따라 해도 같은 문제가 나도록 순서대로
+      value: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대한 결과
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제 결과
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 에러 메시지 / 로그
+      description: 비밀번호·키 같은 민감 정보는 지우고 붙여 넣기
+      render: shell
+  - type: input
+    id: env
+    attributes:
+      label: 환경
+      placeholder: 예) 로컬 Windows / Dev Container / 운영

@@ -1,0 +1,31 @@
+# 사용 중인 라이브러리·도구에 새 버전(특히 보안 패치)이 나오면 자동으로 PR을 올려 준다.
+version: 2
+updates:
+  # 백엔드 Gradle 의존성 (Spring Boot 플러그인 포함)
+  - package-ecosystem: gradle
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    open-pull-requests-limit: 5
+    labels: [dependencies, backend]
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      # 패치·마이너 업데이트는 한 PR로 묶어서 PR 폭탄을 막는다 (메이저는 따로)
+      gradle-minor-and-patch:
+        update-types: [minor, patch]
+
+  # GitHub Actions에서 쓰는 액션 (checkout, setup-java 등)
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    labels: [dependencies, ci]
+    commit-message:
+      prefix: "chore(ci)"
