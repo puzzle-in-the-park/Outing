@@ -1,0 +1,56 @@
+// Outing 개발 환경 (VS Code Dev Containers / GitHub Codespaces)
+// 이 파일만 있으면 어느 컴퓨터에서든 JDK·Node 설치 없이 같은 환경이 만들어진다.
+{
+  "name": "outing",
+
+  // 1) 바탕 이미지: 개발용 도구(git, curl, sudo 등)가 들어 있는 Ubuntu 24.04
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+
+  // 2) 필요한 도구를 '기능(feature)' 단위로 얹는다
+  "features": {
+    // Java 25 (Eclipse Temurin). Gradle은 저장소의 gradlew가 받아 오므로 따로 설치하지 않는다
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "25",
+      "jdkDistro": "tem",
+      "installGradle": false
+    },
+    // Node.js 26 LTS (3단계 React 개발용)
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "26"
+    },
+    // 컨테이너 안에서 Docker 사용 (Spring Boot의 compose.yaml 자동 실행, Testcontainers)
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    // GitHub CLI (gh pr create 등)
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  // 3) Gradle이 내려받은 라이브러리를 볼륨에 보관해, 컨테이너를 다시 만들어도 다시 받지 않게 한다
+  "mounts": [
+    "source=outing-gradle-cache,target=/home/vscode/.gradle,type=volume"
+  ],
+  "postCreateCommand": "sudo chown -R vscode:vscode /home/vscode/.gradle",
+
+  // 4) 컨테이너 안의 포트를 내 컴퓨터 브라우저에서 열 수 있게 연결
+  "forwardPorts": [8081, 5173],
+  "portsAttributes": {
+    "8081": { "label": "backend (Spring Boot)" },
+    "5173": { "label": "frontend (Vite)" }
+  },
+
+  // 5) 컨테이너에 접속하면 자동으로 설치될 VS Code 확장
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack",
+        "vscjava.vscode-gradle",
+        "editorconfig.editorconfig",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+
+  // 6) root가 아닌 일반 사용자로 작업 (권한 사고 예방)
+  "remoteUser": "vscode"
+}
