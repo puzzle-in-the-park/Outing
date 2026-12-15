@@ -1,0 +1,50 @@
+# PR을 올리거나 main에 병합될 때마다 백엔드를 빌드하고 테스트한다.
+# 실패하면 PR 화면에 빨간 X가 뜬다.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# 이 워크플로가 저장소에 할 수 있는 일을 '코드 읽기'로만 제한 (최소 권한)
+permissions:
+  contents: read
+
+# 같은 브랜치에 새 커밋이 올라오면, 이전에 돌던 검사는 취소하고 최신 것만 검사
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: backend (build & test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: 코드 받기
+        uses: actions/checkout@v7
+
+      - name: JDK 25 설치
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Gradle 설정 (의존성 캐시)
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: 빌드 + 테스트
+        run: ./gradlew build
+
+      - name: 실패 시 테스트 리포트 보관
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-test-reports
+          path: backend/build/reports/tests/test
+          retention-days: 7
