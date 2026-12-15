@@ -1,0 +1,38 @@
+name: ✨ 기능
+description: 새 기능이나 기존 기능 개선
+title: "[feat] "
+labels: [feature]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 영역
+      options:
+        - backend
+        - frontend
+        - infra
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 왜 필요한가요?
+      description: 사용자 입장에서 어떤 문제를 해결하나요?
+      placeholder: 예) 여행 기록이 많아지면 원하는 기록을 찾기 어렵다
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 무엇을 만드나요?
+      placeholder: 예) 제목·장소로 여행 기록을 검색하는 API
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 완료 조건
+      description: 이게 다 체크되면 이 이슈는 끝난 것
+      value: |
+        - [ ]
+        - [ ] 테스트 작성
